@@ -1,0 +1,256 @@
+{
+  "date_local": "2026-12-22",
+  "timezone": "Asia/Almaty",
+  "first_release": 4,
+  "first_run": [
+    {
+      "case": "Ближайший срок",
+      "snapshot": {
+        "date": "2026-12-22",
+        "available_minutes": 45,
+        "weights": [
+          50,
+          30,
+          20
+        ],
+        "tasks": [
+          {
+            "id": 1,
+            "title": "Подготовить доклад",
+            "subject": "Базы данных",
+            "description": "Доклад на 5 минут о первичных ключах.",
+            "due_date": "2026-12-23",
+            "importance": 4,
+            "difficulty": 3,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 5,
+            "contributions": [
+              50.0,
+              24.0,
+              12.0
+            ],
+            "score": 86.0,
+            "days_left": 1
+          },
+          {
+            "id": 2,
+            "title": "Написать SQL-запросы",
+            "subject": "Базы данных",
+            "description": "Пять запросов с JOIN и GROUP BY.",
+            "due_date": "2026-12-28",
+            "importance": 5,
+            "difficulty": 4,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 3,
+            "contributions": [
+              30.0,
+              30.0,
+              16.0
+            ],
+            "score": 76.0,
+            "days_left": 6
+          },
+          {
+            "id": 3,
+            "title": "Повторить производные",
+            "subject": "Математика",
+            "description": "Правила и десять учебных примеров.",
+            "due_date": "2027-01-01",
+            "importance": 3,
+            "difficulty": 2,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 2,
+            "contributions": [
+              20.0,
+              18.0,
+              8.0
+            ],
+            "score": 46.0,
+            "days_left": 10
+          }
+        ]
+      },
+      "model": "gemini-3.5-flash-lite",
+      "timestamp_utc": "2026-12-21T20:43:33.810814+00:00",
+      "passed": true,
+      "result": {
+        "recommended_task_id": 1,
+        "reason": "Выбрана первая задача из-за высокого балла 86 и ближайшего срока завтра, в отличие от остальных.",
+        "steps": [
+          {
+            "task_id": 1,
+            "minutes": 25,
+            "action": "Составить тезис доклада и проверить наличие файла презентации",
+            "tip": "Тезис: Первичный ключ обеспечивает уникальность строк в таблице БД."
+          },
+          {
+            "task_id": 1,
+            "minutes": 20,
+            "action": "Записать пример для доклада и проверить тайминг выступления",
+            "tip": "Пример: Поле id в таблице пользователей с ограничением PRIMARY KEY."
+          }
+        ],
+        "warnings": [
+          "Риск не успеть сдать завтра: выделить время на финальную вычитку."
+        ],
+        "total_minutes": 45
+      }
+    },
+    {
+      "case": "Одинаковые сроки",
+      "snapshot": {
+        "date": "2026-12-22",
+        "available_minutes": 90,
+        "weights": [
+          50,
+          30,
+          20
+        ],
+        "tasks": [
+          {
+            "id": 2,
+            "title": "Начать курсовой проект",
+            "subject": "Python",
+            "description": "Продумать PostgreSQL и форму добавления записи.",
+            "due_date": "2026-12-26",
+            "importance": 5,
+            "difficulty": 5,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 3,
+            "contributions": [
+              30.0,
+              30.0,
+              20.0
+            ],
+            "score": 80.0,
+            "days_left": 4
+          },
+          {
+            "id": 3,
+            "title": "Выучить термины",
+            "subject": "Английский язык",
+            "description": "Двадцать терминов по компьютерным сетям.",
+            "due_date": "2026-12-26",
+            "importance": 3,
+            "difficulty": 2,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 3,
+            "contributions": [
+              30.0,
+              18.0,
+              8.0
+            ],
+            "score": 56.0,
+            "days_left": 4
+          },
+          {
+            "id": 1,
+            "title": "Оформить титульный лист",
+            "subject": "Практика",
+            "description": "Проверить ФИО, группу и название работы.",
+            "due_date": "2026-12-26",
+            "importance": 2,
+            "difficulty": 2,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 3,
+            "contributions": [
+              30.0,
+              12.0,
+              8.0
+            ],
+            "score": 50.0,
+            "days_left": 4
+          }
+        ]
+      },
+      "model": "gemini-3.5-flash-lite",
+      "timestamp_utc": "2026-12-21T20:43:36.906733+00:00",
+      "passed": false,
+      "error": "Gemini временно недоступен. Повторите запрос через минуту."
+    },
+    {
+      "case": "Короткая учебная сессия",
+      "snapshot": {
+        "date": "2026-12-22",
+        "available_minutes": 30,
+        "weights": [
+          50,
+          30,
+          20
+        ],
+        "tasks": [
+          {
+            "id": 3,
+            "title": "Начать лабораторную по сети",
+            "subject": "Компьютерные сети",
+            "description": "Нарисовать схему и выбрать адреса подсетей.",
+            "due_date": "2026-12-30",
+            "importance": 5,
+            "difficulty": 4,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 2,
+            "contributions": [
+              20.0,
+              30.0,
+              16.0
+            ],
+            "score": 66.0,
+            "days_left": 8
+          },
+          {
+            "id": 2,
+            "title": "Проверить конспект",
+            "subject": "История",
+            "description": "Уточнить даты в готовом конспекте.",
+            "due_date": "2026-12-24",
+            "importance": 2,
+            "difficulty": 2,
+            "status": "Новая",
+            "ai_plan": "",
+            "urgency": 4,
+            "contributions": [
+              40.0,
+              12.0,
+              8.0
+            ],
+            "score": 60.0,
+            "days_left": 2
+          }
+        ]
+      },
+      "model": "gemini-3.5-flash-lite",
+      "timestamp_utc": "2026-12-21T20:43:43.311087+00:00",
+      "passed": true,
+      "result": {
+        "recommended_task_id": 3,
+        "reason": "Задача превосходит альтернативу по итоговому баллу и имеет больший запас по сроку сдачи.",
+        "steps": [
+          {
+            "task_id": 3,
+            "minutes": 25,
+            "action": "Спроектировать топологию сети и рассчитать диапазон адресов.",
+            "tip": "SELECT subnet, gateway FROM networks WHERE vlan = 10;"
+          },
+          {
+            "task_id": 3,
+            "minutes": 5,
+            "action": "Убедиться в наличии файлов схемы и корректности маски.",
+            "tip": "Учебный пример: подсеть 192.168.1.0/24 содержит 254 хоста."
+          }
+        ],
+        "warnings": [
+          "Риск не успеть до дедлайна из-за сложной схемы, снижайте детализацию."
+        ],
+        "total_minutes": 30
+      }
+    }
+  ],
+  "review": "Во втором сценарии Gemini временно не ответил. В третьем подсказка с SQL не относится к заданию про схему сети. Убраны примеры из инструкции, которые подсказывали модель ответа не по предмету. На сервере добавлена проверка этого случая."
+}

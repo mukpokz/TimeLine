@@ -1,0 +1,13 @@
+{
+  "version": 4,
+  "time_utc": "2026-12-21T20:43:14.518909+00:00",
+  "storage": "Временная локальная PostgreSQL, подтверждение адреса через Apps Script",
+  "registration_and_login": true,
+  "pdf_opened_locally": true,
+  "pdf_accepted": true,
+  "previous_session_closed": true,
+  "old_password_rejected": true,
+  "recovery_confirmed_and_new_login": true,
+  "same_task_after_reset": true,
+  "finished_utc": "2026-12-21T20:44:33.597534+00:00"
+}
