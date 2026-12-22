@@ -142,7 +142,10 @@ function run_(body) {
   if (!body || typeof body !== 'object') fail('invalid');
   if (body.action === 'request_code') return codeRequest_(body);
   if (body.action === 'verify_code') return codeVerify_(body);
-  tlFields_(body, ['action', 'token', 'email', 'data']);
+  const once = body.action === 'session' && body.retry === false;
+  const fields = ['action', 'token', 'email', 'data'];
+  if (once) fields.push('retry');
+  tlFields_(body, fields);
   const {action, data} = body;
   const sender = requireUser_(body.token, body.email);
   if (action === 'report') {
@@ -160,7 +163,7 @@ function run_(body) {
   try {
     return generate(data);
   } catch (error) {
-    if (!['ai_busy', 'ai_timeout', 'ai_network', 'ai_repeat', 'ai_topic'].includes(error.tlCode)) throw error;
+    if (once || !['ai_busy', 'ai_timeout', 'ai_network', 'ai_repeat', 'ai_topic'].includes(error.tlCode)) throw error;
     const delay = error.tlCode === 'ai_busy' ? 2600 : 1000;
     Utilities.sleep(delay + Math.floor(Math.random() * 500));
     locked_(() => spend_(sender, 'ai', true));

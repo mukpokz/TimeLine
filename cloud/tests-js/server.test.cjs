@@ -399,3 +399,17 @@ test('Повтор шага в карточке вызывает не более
   assert.equal(requests.length, 4)
   assert.match(requests[3].systemInstruction.parts[0].text, /убери повторы/)
 })
+
+test('Проверка занятия с retry=false не повторяет запрос при перегрузке Gemini', () => {
+  const {state, login, post, requests} = mock()
+  const token = login()
+  const data = {date: '2026-12-21', available_minutes: 30, weights: [50, 30, 20],
+    tasks: [{id: 1, title: 'Доклад', subject: 'SQL', description: 'Первичные ключи', due_date: '2026-12-22',
+      urgency: 5, importance: 4, difficulty: 3, contributions: [50, 24, 12], score: 86}]}
+  state.statuses = [503, 200]
+  const body = {action: 'session', token, email: student, data, retry: false}
+  assert.deepEqual(post(body), failure('ai_busy'))
+  assert.equal(requests.length, 1)
+  assert.deepEqual(post({...body, retry: true}), failure('invalid'))
+  assert.equal(requests.length, 1)
+})
