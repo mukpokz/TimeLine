@@ -1,6 +1,6 @@
 import json
 from html import escape
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -319,15 +319,22 @@ class ValidationDialog(QDialog):
             return []
 
     def load_saved(self):
-        archives = sorted(self.results_path.parent.glob("ai_validation_[0-9]*.json"), reverse=True)
-        for path in [self.results_path, *archives, self.saved_path]:
+        archives = self.results_path.parent.glob("ai_validation_[0-9]*.json")
+        complete = []
+        for path in [self.results_path, self.saved_path, *archives]:
             records = self.read_records(path)
-            if not records:
+            if not records or not all(row["passed"] for row in records):
                 continue
             try:
-                if all(record["passed"] for record in records):
-                    self.receive(records, False)
-                    return
+                last = records[-1]
+                stamp = last.get("timestamp_utc") or last["snapshot"]["date"]
+                complete.append((datetime.fromisoformat(stamp).timestamp(), records))
+            except (KeyError, ValueError, TypeError, OverflowError, OSError):
+                continue
+        for _, records in sorted(complete, key=lambda item: item[0], reverse=True):
+            try:
+                self.receive(records, False)
+                return
             except (ValueError, KeyError, TypeError):
                 continue
         self.message.setText("Сохранённая сводка трёх успешных проверок не найдена или повреждена.")

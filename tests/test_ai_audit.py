@@ -166,3 +166,29 @@ def test_failed_retry_keeps_unsaved_response_and_original_id(app, planner_factor
     assert dialog.snapshot["available_minutes"] == 60
     assert dialog.snapshot["weights"] == [50, 30, 20]
     assert dialog.plan.toPlainText() == draft
+
+
+def test_validation_displays_newest_complete_run(tmp_path, app):
+    page = ValidationDialog()
+    records = json.loads(page.saved_path.read_text(encoding="utf-8"))
+    page.results_path = tmp_path / "ai_validation.json"
+    page.saved_path = tmp_path / "ai_validation_summary.json"
+
+    def write_run(path, day, model):
+        for row in records:
+            row["timestamp_utc"] = f"2026-12-{day}T19:30:00+00:00"
+            row["model"] = model
+        path.write_text(json.dumps(records), encoding="utf-8")
+
+    write_run(page.saved_path, 22, "bundled")
+    write_run(page.results_path, 20, "older")
+    page.load_saved()
+    assert page.records[0]["model"] == "bundled"
+    write_run(page.results_path, 23, "local")
+    page.load_saved()
+    assert page.records[0]["model"] == "local"
+    records[2]["passed"] = False
+    write_run(page.saved_path, 24, "incomplete")
+    page.load_saved()
+    assert page.records[0]["model"] == "local"
+    page.close()
