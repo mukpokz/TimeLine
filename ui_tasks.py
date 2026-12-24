@@ -488,6 +488,8 @@ class TaskWindow(QWidget):
         side.addWidget(logo_widget(154, light=True))
         side.addSpacing(12)
         self.tasks_nav = button("Мои задачи", self.show_tasks_page)
+        self.focus_page = None
+        self.focus_nav = button("Фокус", lambda: self.open_focus())
         self.analysis_nav = button("ИИ-план учёбы", self.open_analysis)
         self.stats_nav = button("Статистика", self.open_stats)
         self.history_nav = button("История", self.open_history)
@@ -495,7 +497,7 @@ class TaskWindow(QWidget):
         self.admin_button = button("Админ-панель", self.open_admin)
         self.settings_nav = button("Настройки", self.open_settings)
         self.about_nav = button("О приложении", self.about)
-        study_links = [(self.tasks_nav, "list"), (self.analysis_nav, "sparkles")]
+        study_links = [(self.tasks_nav, "list"), (self.focus_nav, "focus"), (self.analysis_nav, "sparkles")]
         results = [(self.stats_nav, "chart"), (self.history_nav, "history"), (self.reports_nav, "report")]
         service_links = [(self.admin_button, "shield"), (self.settings_nav, "gear"), (self.about_nav, "info")]
         self.navigation = study_links + results + service_links
@@ -570,6 +572,9 @@ class TaskWindow(QWidget):
         self.deadline_summary = label("", "small", True)
         title.addWidget(self.deadline_summary)
         header.addLayout(title, 1)
+        focus = button("Начать занятие", lambda: self.open_focus(self.selected_id()))
+        focus.setIcon(icon("focus"))
+        header.addWidget(focus)
         header.addWidget(button("Новая задача", self.add_task, True))
         layout.addLayout(header)
         card, card_layout = panel(14, 10)
@@ -693,6 +698,10 @@ class TaskWindow(QWidget):
             self.profile_button.setToolTip(f"Личный профиль: {display_name}")
             self.admin_button.setVisible(user["role"] == "admin")
             all_tasks = self.planner.list_tasks()
+            if self.focus_page and self.focus_page.session:
+                key = self.focus_page.selected["id"]
+                if not any(t["id"] == key and t["status"] != "Выполнена" for t in all_tasks):
+                    self.focus_page.reset()
             today = QDate.currentDate().toString("yyyy-MM-dd")
             active = [task for task in all_tasks if task["status"] != "Выполнена"]
             overdue = sum(task["due_date"] < today for task in active)
@@ -888,7 +897,7 @@ class TaskWindow(QWidget):
         previous = self.pages.currentWidget()
         self.pages.setCurrentWidget(page)
         self.select_navigation(navigation)
-        if previous is not page and previous is not self.tasks_page:
+        if previous is not page and previous is not self.tasks_page and previous is not self.focus_page:
             self.pages.removeWidget(previous)
             previous.deleteLater()
 
@@ -1069,7 +1078,7 @@ class TaskWindow(QWidget):
         layout.setSpacing(12)
         layout.addWidget(label("О TimeLine", "heading"))
         layout.addWidget(label("Учебный планировщик с ИИ", "section"))
-        layout.addWidget(label("Сохраняйте задания, сравнивайте приоритеты и получайте план на свободное время.", "muted", True))
+        layout.addWidget(label("Сравнивайте приоритеты, планируйте неделю и занимайтесь с таймером в разделе «Фокус».", "muted", True))
         card, content = panel(20, 12)
         card.setMaximumWidth(620)
         content.addWidget(label("Как работает приложение", "section"))
@@ -1078,3 +1087,25 @@ class TaskWindow(QWidget):
         layout.addWidget(card)
         layout.addStretch()
         layout.addWidget(label("Ескендиров Масуд и Беркиндиев Даурен\nИС-24, Б-1", "small"))
+
+    def open_focus(self, task_id=None):
+        if not self.can_navigate():
+            return
+        from ui_focus import FocusPage
+        try:
+            if self.focus_page is None:
+                self.focus_page = FocusPage(self.planner, self.focus_nav, self.add_task, self.handle_error)
+                self.pages.addWidget(self.focus_page)
+            if task_id is not None:
+                self.focus_page.filter = None
+            self.focus_page.reload()
+            if task_id is not None:
+                for index, task in enumerate(self.focus_page.rows):
+                    if task["id"] == task_id:
+                        self.focus_page.list.setCurrentRow(index)
+                        break
+                else:
+                    self.focus_page.subtitle.set_full_text("Задача уже выполнена. Выберите другое задание.")
+            self.switch_page(self.focus_page, self.focus_nav)
+        except (AccessError, StorageError, ValidationError) as error:
+            self.handle_error(error)

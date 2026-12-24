@@ -61,7 +61,7 @@ class HistoryPage(QWidget):
         self.kind.setAccessibleName("Раздел истории")
         self.kind.setMinimumWidth(160)
         self.kind.addItem("Все разделы", "")
-        for text in ("Задачи", "ИИ", "Аккаунт", "Отчёты"):
+        for text in ("Задачи", "ИИ", "Аккаунт", "Отчёты", "Фокус"):
             self.kind.addItem(text, text)
         self.clear_filters = button("Сбросить", self.reset_filters)
         self.clear_filters.setObjectName("ghost")
